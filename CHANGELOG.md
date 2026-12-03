@@ -2,7 +2,7 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [12.0.2] (2026-12-02)
+## [12.0.3] (2026-12-02)
 
 ### Fix
 
@@ -32,6 +32,10 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - **lib/core.js**: Refactor lib/core.js:checkFile to reduce its cognitive complexity
 - **lib/core.js**: Refactor lib/core.js:comparePrefixArrays to reduce its cognitive complexity
 - **package.json**: Reorder properties in canonical order
+
+## 12.0.2
+
+- Skipped due to release process error
 
 ## [12.0.1] (2026-08-10)
 
@@ -851,7 +855,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - grunt for task running.
 - grunt-release for releasing tagged versions.
 
-[12.0.2]: https://github.com/timbeadle/cfpathcheck/compare/12.0.1...12.0.2
+[12.0.3]: https://github.com/timbeadle/cfpathcheck/compare/12.0.1...12.0.3
 [12.0.1]: https://github.com/timbeadle/cfpathcheck/compare/12.0.0...12.0.1
 [12.0.0]: https://github.com/timbeadle/cfpathcheck/compare/11.4.0...12.0.0
 [11.4.0]: https://github.com/timbeadle/cfpathcheck/compare/11.3.0...11.4.0
