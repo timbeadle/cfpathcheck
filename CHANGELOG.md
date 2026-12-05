@@ -2,6 +2,41 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [12.0.3] (2026-12-02)
+
+### Fix
+
+- **deps**: update dependency glob to ^14.0.7
+- **deps**: update dependency @snyk/protect to ^1.1309.0
+- **deps**: update dependency glob to ^14.0.6
+- **dist**: Regenerate type declarations after updating tsconfig.json
+- **tsconfig.json**: Update tsconfig.json to match newer versions of TypeScript and Mode
+- **deps**: update dependency @snyk/protect to ^1.1308.4
+- **deps**: update dependency glob to ^14.0.4
+- **deps**: update dependency @snyk/protect to ^1.1308.3
+- **deps**: update dependency glob to v14
+- **deps**: update dependency @snyk/protect to ^1.1308.2
+- **deps**: update dependency @snyk/protect to ^1.1308.1
+- **deps**: update dependency @snyk/protect to ^1.1308.0
+- **deps**: update dependency @snyk/protect to ^1.1307.4
+- **deps**: update dependency chalk to ^6.0.1
+- **deps**: update dependency @snyk/protect to ^1.1307.2
+- **deps**: update dependency @snyk/protect to ^1.1307.1
+- **deps**: update dependency @snyk/protect to ^1.1306.4
+
+### Refactor
+
+- **lib/core.js**: Refactor lib/core.js to reduce its cognitive complexity
+- **lib/format.js**: Refactored to reduce complexity
+- **lib/file.js**: Refactor lib/file.js to reduce its cognitive complexity
+- **lib/core.js**: Refactor lib/core.js:checkFile to reduce its cognitive complexity
+- **lib/core.js**: Refactor lib/core.js:comparePrefixArrays to reduce its cognitive complexity
+- **package.json**: Reorder properties in canonical order
+
+## 12.0.2
+
+- Skipped due to release process error
+
 ## [12.0.1] (2026-08-10)
 
 ### Fix
@@ -820,6 +855,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - grunt for task running.
 - grunt-release for releasing tagged versions.
 
+[12.0.3]: https://github.com/timbeadle/cfpathcheck/compare/12.0.1...12.0.3
 [12.0.1]: https://github.com/timbeadle/cfpathcheck/compare/12.0.0...12.0.1
 [12.0.0]: https://github.com/timbeadle/cfpathcheck/compare/11.4.0...12.0.0
 [11.4.0]: https://github.com/timbeadle/cfpathcheck/compare/11.3.0...11.4.0

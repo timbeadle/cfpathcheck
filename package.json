@@ -1,6 +1,6 @@
 {
   "name": "cfpathcheck",
-  "version": "12.0.1",
+  "version": "12.0.3",
   "description": "Check CFML files for correct paths in cfinclude/cfimport tags",
   "license": "MIT",
   "repository": "github:timbeadle/cfpathcheck",
@@ -17,7 +17,7 @@
   },
   "sideEffects": false,
   "engines": {
-    "node": ">= 22.23.4"
+    "node": ">= 22.23.5"
   },
   "scripts": {
     "build:types": "rimraf -g ./dist/* && tsc",
@@ -44,12 +44,12 @@
     "static analysis"
   ],
   "dependencies": {
-    "@snyk/protect": "^1.1308.4",
+    "@snyk/protect": "^1.1309.0",
     "chalk": "^6.0.1",
     "checkstyle-formatter": "^1.1.0",
     "crlf": "^1.1.1",
     "deep-equal": "^2.2.3",
-    "glob": "^14.0.4",
+    "glob": "^15.0.0",
     "log-symbols": "^7.0.1",
     "minimist": "^1.2.8"
   },
@@ -59,21 +59,21 @@
     "@types/deep-equal": "^1.0.4",
     "@types/minimist": "^1.2.5",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "c8": "^12.0.0",
     "chai": "^6.3.0",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "ls-engines": "^0.10.1",
     "mocha": "^12.0.3",
-    "npm-run-all2": "^9.0.4",
-    "prettier": "^3.9.10",
+    "npm-run-all2": "^9.1.0",
+    "prettier": "^3.10.1",
     "rimraf": "^6.1.4",
     "typescript": "^6.0.3",
     "xo": "^5.0.1"
   },
   "snyk": true,
   "volta": {
-    "node": "22.23.4",
-    "npm": "12.2.2"
+    "node": "22.23.5",
+    "npm": "12.2.3"
   }
 }
