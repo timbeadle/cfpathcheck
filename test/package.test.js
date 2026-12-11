@@ -1,27 +1,34 @@
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
+import { unlinkSync, writeFileSync } from 'node:fs';
 import { expect } from 'chai';
-import { describe, it } from 'mocha';
+import {
+	after,
+	before,
+	describe,
+	it,
+} from 'mocha';
+
+// eslint-disable-next-line unicorn/name-replacements
+const tmpFilePaths = ['fixtures/package-test.tmp', 'fixtures/WEB-INF/package-test.tmp'];
 
 describe('package', () => {
-	it('includes fixture .cfm files but not .tmp files', function () {
+	before(() => {
+		for (const filePath of tmpFilePaths) {
+			writeFileSync(filePath, '');
+		}
+	});
+
+	after(() => {
+		for (const filePath of tmpFilePaths) {
+			unlinkSync(filePath);
+		}
+	});
+
+	it('includes fixture .cfm files but does not include .tmp files', function () {
 		this.timeout(30_000);
 
-		const output = execSync('npm pack --dry-run --json 2>&1', {
-			encoding: 'utf8',
-		});
-
-		// Npm may print lifecycle output before JSON; extract the JSON payload.
-		const jsonStart = output.indexOf('{');
-		const jsonStartArray = output.indexOf('[');
-		const start = jsonStart === -1
-			? jsonStartArray
-			: (jsonStartArray === -1
-				? jsonStart
-				: Math.min(jsonStart, jsonStartArray));
-
-		expect(start, `expected JSON in npm pack output:\n${output}`).to.not.equal(-1);
-
-		const payload = JSON.parse(output.slice(start));
+		const output = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { encoding: 'utf8' });
+		const payload = JSON.parse(output.trim());
 		const pkg = Array.isArray(payload) ? payload[0] : (payload.cfpathcheck ?? Object.values(payload)[0]);
 		const files = pkg.files.map((file) => file.path);
 
