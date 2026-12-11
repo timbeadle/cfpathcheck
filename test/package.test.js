@@ -1,5 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, unlinkSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { expect } from 'chai';
 import {
 	after,
@@ -8,8 +10,14 @@ import {
 	it,
 } from 'mocha';
 
+const testDir = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(testDir, '..');
+
 // eslint-disable-next-line unicorn/name-replacements
-const tmpFilePaths = ['fixtures/package-test.tmp', 'fixtures/WEB-INF/package-test.tmp'];
+const tmpFilePaths = [
+	'fixtures/package-test.tmp',
+	'fixtures/WEB-INF/package-test.tmp',
+].map((filePath) => path.join(repoRoot, filePath));
 
 describe('package', () => {
 	before(() => {
@@ -27,7 +35,7 @@ describe('package', () => {
 	});
 
 	it('includes fixture .cfm files but does not include .tmp files', () => {
-		const options = { encoding: 'utf8', timeout: 30_000 };
+		const options = { cwd: repoRoot, encoding: 'utf8', timeout: 30_000 };
 		const npmCli = process.env.npm_execpath;
 		const output = npmCli
 			? execFileSync(process.execPath, [npmCli, 'pack', '--dry-run', '--json', '--ignore-scripts'], options)
