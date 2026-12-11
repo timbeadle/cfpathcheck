@@ -2,6 +2,19 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [12.0.4] (2026-12-11)
+
+### Fix
+
+- **package.json**: Restore package.json from pre-xo@5 upgrade
+- **lib/utils.js**: Adjust XML detection regex to be case-insensitive
+- **deps**: update dependency glob to ^15.0.3
+- **deps**: update dependency glob to ^15.0.2
+
+### Refactor
+
+- **lib/utils.js**: Refactor lib/utils.js to reduce cognitive complexity
+
 ## [12.0.3] (2026-12-02)
 
 ### Fix
@@ -855,6 +868,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - grunt for task running.
 - grunt-release for releasing tagged versions.
 
+[12.0.4]: https://github.com/timbeadle/cfpathcheck/compare/12.0.3...12.0.4
 [12.0.3]: https://github.com/timbeadle/cfpathcheck/compare/12.0.1...12.0.3
 [12.0.1]: https://github.com/timbeadle/cfpathcheck/compare/12.0.0...12.0.1
 [12.0.0]: https://github.com/timbeadle/cfpathcheck/compare/11.4.0...12.0.0
