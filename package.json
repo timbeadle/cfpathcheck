@@ -28,6 +28,7 @@
   "files": [
     "bin",
     "dist",
+    "fixtures",
     "lib",
     "test"
   ],
