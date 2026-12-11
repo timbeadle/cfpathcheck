@@ -87,6 +87,12 @@ describe('utils', () => {
 			expect(result).to.be.true; // eslint-disable-line no-unused-expressions
 		});
 
+		it('returns true when an upper-case XML content-type is found', () => {
+			const result = utils.checkIsXMLFile('<foo TYPE="TEXT/XML">');
+
+			expect(result).to.be.true; // eslint-disable-line no-unused-expressions
+		});
+
 		it('returns false when neither an XML prolog nor content-type is found', () => {
 			const result = utils.checkIsXMLFile('<issues>');
 
