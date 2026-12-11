@@ -28,8 +28,9 @@
   "files": [
     "bin",
     "dist",
+    "fixtures",
     "lib",
-    "test"
+    "!fixtures/**/*.tmp"
   ],
   "main": "./lib/cfpathcheck.js",
   "types": "./dist/cfpathcheck.d.ts",
@@ -43,11 +44,12 @@
   },
   "scripts": {
     "build:types": "rimraf -g ./dist/* && tsc",
-    "test": "run-p test:snyk test:lint test:unit test:engines",
-    "test:ci": "run-p test:lint test:unit test:engines",
+    "test": "run-p test:snyk test:lint test:unit test:engines && run-s test:package",
+    "test:ci": "run-p test:lint test:unit test:engines && run-s test:package",
     "test:engines": "ls-engines",
     "test:coverage": "c8 --reporter=lcov npm run test:unit",
     "test:lint": "xo",
+    "test:package": "mocha test/package.test.js",
     "test:snyk": "snyk test --dev",
     "test:unit": "mocha test/*.spec.js",
     "snyk-protect": "snyk-protect",
