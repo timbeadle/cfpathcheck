@@ -27,9 +27,12 @@ describe('package', () => {
 	});
 
 	it('includes fixture .cfm files but does not include .tmp files', () => {
-		const output = execFileSync(process.execPath, [
-			process.env.npm_execpath ?? 'npm', 'pack', '--dry-run', '--json', '--ignore-scripts',
-		], { encoding: 'utf8', timeout: 30_000 });
+		const options = { encoding: 'utf8', timeout: 30_000 };
+		const npmCli = process.env.npm_execpath;
+		const output = npmCli
+			? execFileSync(process.execPath, [npmCli, 'pack', '--dry-run', '--json', '--ignore-scripts'], options)
+			: execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], options);
+
 		const payload = JSON.parse(output.trim());
 		const pkg = Array.isArray(payload) ? payload[0] : (payload.cfpathcheck ?? Object.values(payload)[0]);
 
