@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { unlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, unlinkSync, writeFileSync } from 'node:fs';
 import { expect } from 'chai';
 import {
 	after,
@@ -20,7 +20,9 @@ describe('package', () => {
 
 	after(() => {
 		for (const filePath of tmpFilePaths) {
-			unlinkSync(filePath);
+			if (existsSync(filePath)) {
+				unlinkSync(filePath);
+			}
 		}
 	});
 
