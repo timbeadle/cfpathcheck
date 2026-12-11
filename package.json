@@ -16,12 +16,6 @@
     "url": "https://github.com/timbeadle/cfpathcheck/issues"
   },
   "license": "MIT",
-  "licenses": [
-    {
-      "type": "MIT",
-      "url": "https://github.com/timbeadle/cfpathcheck/blob/main/LICENSE-MIT"
-    }
-  ],
   "keywords": [
     "cli",
     "command line",
