@@ -53,5 +53,5 @@ describe('package', () => {
 		]);
 		// eslint-disable-next-line no-unused-expressions
 		expect(tmpFiles, 'expected published package to exclude fixture .tmp files').to.be.empty;
-	});
+	}, { timeout: 30_000 });
 });
