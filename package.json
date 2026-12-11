@@ -32,6 +32,12 @@
   "bin": {
     "cfpathcheck": "bin/cli.js"
   },
+  "files": [
+    "bin",
+    "dist",
+    "lib",
+    "test"
+  ],
   "main": "./lib/cfpathcheck.js",
   "types": "./dist/cfpathcheck.d.ts",
   "engines": {
