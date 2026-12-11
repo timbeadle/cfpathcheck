@@ -10,7 +10,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git://github.com/timbeadle/cfpathcheck.git"
+    "url": "git+https://github.com/timbeadle/cfpathcheck.git"
   },
   "bugs": {
     "url": "https://github.com/timbeadle/cfpathcheck/issues"
