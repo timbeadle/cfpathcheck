@@ -30,7 +30,8 @@
     "dist",
     "fixtures",
     "lib",
-    "test"
+    "test",
+    "!fixtures/*.tmp"
   ],
   "main": "./lib/cfpathcheck.js",
   "types": "./dist/cfpathcheck.d.ts",
