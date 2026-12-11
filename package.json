@@ -45,8 +45,8 @@
   },
   "scripts": {
     "build:types": "rimraf -g ./dist/* && tsc",
-    "test": "run-p test:snyk test:lint test:unit test:engines test:package",
-    "test:ci": "run-p test:lint test:unit test:engines test:package",
+    "test": "run-p test:snyk test:lint test:unit test:engines && run-s test:package",
+    "test:ci": "run-p test:lint test:unit test:engines && run-s test:package",
     "test:engines": "ls-engines",
     "test:coverage": "c8 --reporter=lcov npm run test:unit",
     "test:lint": "xo",
