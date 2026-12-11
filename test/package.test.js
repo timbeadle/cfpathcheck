@@ -30,6 +30,9 @@ describe('package', () => {
 		const output = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { encoding: 'utf8', timeout: 30_000 });
 		const payload = JSON.parse(output.trim());
 		const pkg = Array.isArray(payload) ? payload[0] : (payload.cfpathcheck ?? Object.values(payload)[0]);
+
+		expect(pkg?.files, 'unexpected npm pack --json output').to.be.an('array');
+
 		const files = pkg.files.map((file) => file.path);
 
 		const fixtureFiles = files.filter((file) => file.startsWith('fixtures/'));
