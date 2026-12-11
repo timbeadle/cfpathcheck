@@ -40,6 +40,10 @@
   ],
   "main": "./lib/cfpathcheck.js",
   "types": "./dist/cfpathcheck.d.ts",
+  "exports": {
+    "types": "./dist/cfpathcheck.d.ts",
+    "default": "./lib/cfpathcheck.js"
+  },
   "engines": {
     "node": ">= 22.23.5"
   },
