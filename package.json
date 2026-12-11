@@ -37,6 +37,7 @@
     "types": "./dist/cfpathcheck.d.ts",
     "default": "./lib/cfpathcheck.js"
   },
+  "sideEffects": false,
   "engines": {
     "node": ">= 22.23.5"
   },
