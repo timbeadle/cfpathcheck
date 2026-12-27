@@ -63,11 +63,39 @@ describe('formatter', () => {
 			expect(output).to.include('<error ');
 		});
 
-		it('returns an array when not using checkstyle', () => {
+		it('reports errors as JUnit failures and keeps warnings informational', () => {
+			const output = formatter([{
+				filename: 'a&b.cfm',
+				messages: [
+					{
+						line: 7, column: 2, severity: 'error', message: 'Missing "<a>" & <b>',
+					},
+					{
+						line: 9, column: 1, severity: 'warning', message: 'Unused prefix',
+					},
+				],
+			}], 'junit');
+
+			expect(output).to.include('<?xml version="1.0" encoding="UTF-8"?>');
+			expect(output).to.include('<testsuite name="cfpathcheck" tests="2" failures="1" errors="0"');
+			expect(output).to.include('<testcase classname="a&amp;b.cfm" name="L7:2');
+			expect(output).to.include('<failure type="error" message="Missing &quot;&lt;a&gt;&quot; &amp; &lt;b&gt;"');
+			expect(output).to.include('<system-out>Unused prefix</system-out>');
+			expect(output).to.match(/<\/testsuite>$/v);
+		});
+
+		it('returns an empty JUnit suite when there are no violations', () => {
+			const output = formatter([], 'junit');
+
+			expect(output).to.include('tests="0" failures="0" errors="0"');
+			expect(output).not.to.include('<testcase');
+		});
+
+		it('returns an array for plain output', () => {
 			expect(formatter(violations, 'plain')).to.be.an.instanceOf(Array);
 		});
 
-		it('returns the violations unchanged when not using checkstyle', () => {
+		it('returns the violations unchanged for plain output', () => {
 			expect(formatter(violations, 'plain')).to.equal(violations);
 		});
 	});

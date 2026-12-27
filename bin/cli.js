@@ -29,5 +29,5 @@ const output = formatter(violations, reporter);
 writeOutput(output);
 
 if (outFile) {
-	writeFile(formatter(violations, 'checkstyle'), outFile);
+	writeFile(typeof output === 'string' ? output : formatter(violations, 'checkstyle'), outFile);
 }

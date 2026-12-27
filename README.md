@@ -23,8 +23,20 @@ Static analysis for cfml template import and include paths
 ### Options
 
 * PATH: The path to a single .cfm file, or to a directory containing .cfm files.
-* REPORTER: use checkstyle to output checkstyle-compatible xml to stdout.
-* OUTFILE: The path to the output file, for integration with (e.g.) Jenkins or other CI servers.
+* Use `-r checkstyle` or `-r junit` to print XML to stdout. The default is a human-readable report.
+* Use `-o OUTFILE` to save the XML report. This defaults to Checkstyle unless you select `-r junit`.
+
+### JUnit reports
+
+To generate a report for a CI server such as Atlassian Bamboo, run
+
+```sh
+cfpathcheck ./templates -r junit -o cfpathcheck.xml
+```
+
+Each diagnostic becomes a test case with the file name, line and column. Errors
+count as failures. Warnings appear in `system-out` and do not fail the test.
+A clean run produces an empty test suite.
 
 ### Release support matrix
 
