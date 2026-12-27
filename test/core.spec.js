@@ -1,9 +1,22 @@
+import { unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect } from 'chai';
 import { describe, it } from 'mocha';
 import * as core from '../lib/core.js';
 
 const missingTemplatePath = path.resolve('./fixtures/missing.cfm');
+
+const checkSource = (source) => {
+	const filePath = './fixtures/check-source.tmp';
+
+	writeFileSync(filePath, source, 'utf8');
+
+	try {
+		return core.checkFile(filePath);
+	} finally {
+		unlinkSync(filePath);
+	}
+};
 
 describe('core', () => {
 	describe('check', () => {
@@ -98,6 +111,38 @@ describe('core', () => {
 					severity: 'error',
 				},
 			]);
+		});
+
+		it('checks each include path when a line has several', () => {
+			expect(checkSource('include "valid.cfm"; include "missing.cfm";')).to.deep.equal([
+				{
+					line: 1,
+					column: 22,
+					message: `cfinclude/include template path ${missingTemplatePath} not found`,
+					severity: 'error',
+				},
+			]);
+		});
+
+		it('ends an include path at the end of the statement', () => {
+			expect(checkSource('include "valid.cfm"; location("index.cfm");')).to.deep.equal([]);
+		});
+
+		it('checks the static part of a concatenated include path', () => {
+			const missingDirectory = path.resolve('./fixtures/does-not-exist');
+
+			expect(checkSource('include "does-not-exist/views/" & name & ".cfm";')).to.deep.equal([
+				{
+					line: 1,
+					column: 1,
+					message: `cfinclude/include template path ${missingDirectory} not found`,
+					severity: 'error',
+				},
+			]);
+		});
+
+		it('checks a long line of unfinished includes without slowing down', () => {
+			expect(checkSource('include "'.repeat(50_000))).to.deep.equal([]);
 		});
 	});
 
