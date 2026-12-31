@@ -1,9 +1,32 @@
+import {
+	mkdtempSync,
+	rmSync,
+	writeFileSync,
+} from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { expect } from 'chai';
 import { describe, it } from 'mocha';
 import * as core from '../lib/core.js';
 
 const missingTemplatePath = path.resolve('./fixtures/missing.cfm');
+
+const withTemporaryFile = (content, run, extraFiles = {}) => {
+	const temporaryDirectory = mkdtempSync(path.join(os.tmpdir(), 'cfpathcheck-'));
+	const filePath = path.join(temporaryDirectory, 'sample.cfm');
+
+	try {
+		for (const [name, fileContent] of Object.entries(extraFiles)) {
+			writeFileSync(path.join(temporaryDirectory, name), fileContent, 'utf8');
+		}
+
+		writeFileSync(filePath, content, 'utf8');
+
+		return run(filePath, temporaryDirectory);
+	} finally {
+		rmSync(temporaryDirectory, { recursive: true, force: true });
+	}
+};
 
 describe('core', () => {
 	describe('check', () => {
@@ -98,6 +121,52 @@ describe('core', () => {
 					severity: 'error',
 				},
 			]);
+		});
+
+		it('reports multiple script include statements on the same line independently', () => {
+			withTemporaryFile(
+				'<cfscript>\ninclude \'existing.cfm\'; include \'missing-a.cfm\'; include "missing-b.cfm";\n</cfscript>',
+				(filePath, temporaryDirectory) => {
+					expect(core.checkFile(filePath)).to.deep.equal([
+						{
+							line: 2,
+							column: 25,
+							message: `cfinclude/include template path ${path.join(temporaryDirectory, 'missing-a.cfm')} not found`,
+							severity: 'error',
+						},
+						{
+							line: 2,
+							column: 50,
+							message: `cfinclude/include template path ${path.join(temporaryDirectory, 'missing-b.cfm')} not found`,
+							severity: 'error',
+						},
+					]);
+				},
+				{ 'existing.cfm': '' },
+			);
+		});
+
+		it('does not match across quotes into later .cfm strings on the same line', () => {
+			withTemporaryFile(
+				'<cfscript>\ninclude \'existing.cfm\'; writeOutput(\'other.cfm\');\n</cfscript>',
+				(filePath) => {
+					expect(core.checkFile(filePath)).to.deep.equal([]);
+				},
+				{ 'existing.cfm': '' },
+			);
+		});
+
+		it('handles pathological script include lines in linear time (ReDoS protection)', () => {
+			const adversarialLine = 'include \''.repeat(15_000);
+
+			withTemporaryFile(adversarialLine, (filePath) => {
+				const start = performance.now();
+				const violations = core.checkFile(filePath);
+				const elapsedMs = performance.now() - start;
+
+				expect(violations).to.deep.equal([]);
+				expect(elapsedMs).to.be.below(500);
+			});
 		});
 	});
 
